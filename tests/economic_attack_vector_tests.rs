@@ -1661,11 +1661,16 @@ proptest! {
             effective_total_time,
             n_steps
         );
+        // Each fixed-point multiplication floors at most one WAD unit. Across
+        // n_steps accruals, that bounded quantization loss can make the
+        // multi-step result slightly lower than the single-step result.
+        let rounding_tolerance = u128::from(n_steps);
         prop_assert!(
-            multi_sf >= single_sf,
-            "Compound should not underperform simple: multi={}, single={}",
+            multi_sf.saturating_add(rounding_tolerance) >= single_sf,
+            "Compound underperforms simple beyond rounding tolerance: multi={}, single={}, tolerance={}",
             multi_sf,
-            single_sf
+            single_sf,
+            rounding_tolerance
         );
 
         // Taylor second-order bound: bps^2 * time^2 * WAD / (YEAR^2 * BPS^2 * 2)
