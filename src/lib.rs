@@ -51,6 +51,19 @@ use pinocchio::{
     no_allocator, nostd_panic_handler, program_entrypoint, AccountView, Address, ProgramResult,
 };
 
+#[cfg(not(feature = "no-entrypoint"))]
+use solana_security_txt::security_txt;
+
+#[cfg(not(feature = "no-entrypoint"))]
+security_txt! {
+    name: "Coalesce",
+    project_url: "https://www.coalescefi.com/",
+    contacts: "email:security@coalescefi.com",
+    policy: "https://www.coalescefi.com/en/docs#security",
+    preferred_languages: "en",
+    source_code: "https://github.com/saguarocrypto/coalesce-program"
+}
+
 nostd_panic_handler!();
 no_allocator!();
 
